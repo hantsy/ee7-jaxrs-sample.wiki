@@ -125,7 +125,7 @@ Open the JBoss developer studio, and import the project into your workspace.
 
 After it is running, open browser and navigate [http://localhost:8080/angularjs-ee7-sample](http://localhost:8080/angularjs-ee7-sample).
 
-![forge.png](forge.png)
+![forge.png](https://github.com/hantsy/angularjs-ee7-sample/wiki/forge.png)
 
 ### Tips
 
