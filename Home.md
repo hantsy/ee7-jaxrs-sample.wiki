@@ -53,4 +53,5 @@ REST API design should embrace the HTTP verbs, for example.
 	</tr>
 </table>
 
-* [Create a Java EE project](https://github.com/hantsy/angularjs-ee7-sample/wiki/forge)
+* [Create a Java EE project by Jboss Forge](https://github.com/hantsy/angularjs-ee7-sample/wiki/forge)
+* [Create a Java EE project from IDE](https://github.com/hantsy/angularjs-ee7-sample/wiki/jdevstudio)
