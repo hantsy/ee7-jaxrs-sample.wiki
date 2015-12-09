@@ -1,32 +1,13 @@
 # Create a Java EE 7 project from JBoss Developer Studio 9
 
-JBoss Developer Studio is Java EE integrated development environment based on Eclipse. 
-
-## Install JBoss Developer Studio
-
-You can download a copy of JBoss Developer Studio from [JBoss.org](http://jboss.org), at the moment I am writing this post, the latest version is 9.0.GA. 
-
-Install the jar via `java -jar` command.
-
-    java -jar jdevstudio-xxx.jar
-	
-It will start the Installer which will guide you to install the JBoss Developer Studio into your local system step by step.
-
-Or install the **JBoss Tools** from Eclipse Market.
-
-1. Download a copy of **Eclipse Java EE Bundle** from [eclipse.org](http://eclipse.org), then extract the files into your local system.
-2. Start **Eclipse IDE**.
-3. Open **Eclipse Market** from **Help** menu.
-4. Search **JBoss Tools** and click **install** button to install it into your Eclipse IDE.
-
-Both way you will get the JBoss development tools installed.  I will call development tools **IDE** either you are using JBoss Developer Studio or you are using a Eclipse+JBoss Tools plugin.
+Create a new project from IDE is more easy.
 
 ## Create the porject from IDE templates
 
 Follow the below steps to create the project skeleton.
 
 1. Start IDE. 
-2. Open **JBoss Central** dashboard. If you are the first time to use IDE, it should open the dashboard by default.
+2. Open **JBoss Central** dashboard. If it is the first time you are using this IDE, the dashboard should be opned by default.
 3. Click **AngularJS Forge** and open the project creation wizard.
 
       ![AngularJSForge](https://github.com/hantsy/angularjs-ee7-sample/wiki/ide-1.png)
@@ -70,14 +51,14 @@ You can also use the following way to complete the `Post` class.
 1. Open `Post` class and add the following content directly.
 
     @Column(name = "title")
-	@NotNull
-	private String title;
+    @NotNull
+    private String title;
 
-	@Column(name = "content")
-	@NotNull
-	private String content;
+    @Column(name = "content")
+    @NotNull
+    private String content;
 
-   Generate setters and getters from IDE directly.
+   Right click the Editor whitespace and select **Source**, and select **Generate setters and getters** to generate set and get methods for the new added fields of `Post`.
    
 2. There is a **Forge Console** view shipped with IDE, open it and change to the project folder. Now you can use the forge command on the project directly, as the ones we have used in the last post.
 
@@ -114,10 +95,11 @@ Select the Post resources to generate UI based on AngularJS.
 
 Open the JBoss developer studio, and import the project into your workspace.
 
-1. Select **Import...** from **File**.
-2. In the **Import** dialog, select **Exsting Maven Project** under **Maven** item.
-3. Click **Next** button and select the project location.
-4. After the project is imported into the workspace, run it on a JBoss EAP or Wildfly server.
+1. Right click the project node.
+2. Select **Run AS...** in the context menu.
+3. In the run configuration dialog, select the target runtime to run this project. 
+   
+   Choose the configured the JBoss EAP or Wildfly.
 
 After it is running, open browser and navigate [http://localhost:8080/angularjs-ee7-sample](http://localhost:8080/angularjs-ee7-sample).
 
