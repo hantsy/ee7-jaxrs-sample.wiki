@@ -105,7 +105,7 @@ Press **Ctrl+4**, search **scaffold** in the filter box, select **Scaffold: Gene
 
 Select **AngularJS** as scaffold type.
 
-![forge-generate-ui2](ide-forge-generate-ui2.png)
+![forge-generate-ui2](https://github.com/hantsy/angularjs-ee7-sample/wiki/ide-forge-generate-ui2.png)
 
 Select the Post resources to generate UI based on AngularJS.
 
