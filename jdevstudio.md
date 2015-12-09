@@ -29,15 +29,15 @@ Follow the below steps to create the project skeleton.
 2. Open **JBoss Central** dashboard. If you are the first time to use IDE, it should open the dashboard by default.
 3. Click **AngularJS Forge** and open the project creation wizard.
 
-      ![AngularJSForge](ide-1.png)
+      ![AngularJSForge](https://github.com/hantsy/angularjs-ee7-sample/wiki/ide-1.png)
 	  
 4. In the **New Project Example** window, choose a **Target Runtime**, I am using Wildfly 8.2.1.Final in this porject. Then click the **Next** button.
 
-      ![step2](ide-2.png)
+      ![step2](https://github.com/hantsy/angularjs-ee7-sample/wiki/ide-2.png)
 	  
 5. In the next window, input the project name and base package name. Click **Finish** to complete the project creation.
 
-      ![step3](ide-3.png)
+      ![step3](https://github.com/hantsy/angularjs-ee7-sample/wiki/ide-3.png)
 
 6. Wait for seconds, the IDE will generate the project skeleton and import it into IDE by you.
 
@@ -51,13 +51,13 @@ Congratulations! You have created a Restful application successfully.
 
 When the IDE is opened, and the created project is selected. Press **Ctrl+4** to trigger the **Forge UI**.
 
-![forge-ui](ide-forge.png)
+![forge-ui](https://github.com/hantsy/angularjs-ee7-sample/wiki/ide-forge.png)
 
 Input **new entity** in the search box to filter the options.
 
 Select **JPA: New Entity**, it will open a dialog to create an entity.
 
-![forge-ui-entity](ide-forge-entity.png)
+![forge-ui-entity](https://github.com/hantsy/angularjs-ee7-sample/wiki/ide-forge-entity.png)
 
 Input the Entity Name  `Post` and table name `posts`. Click **Finish** button to create the Entity class.
 
@@ -86,7 +86,7 @@ The next step is generating the Jaxrs related codes.
 
 Press **Ctrl+4**, search **generate** in the filter box, select **REST: Generate Endpoints from Entities**.
 
-![forge-ui-generate](ide-forge-generate.png)
+![forge-ui-generate](https://github.com/hantsy/angularjs-ee7-sample/wiki/ide-forge-generate.png)
 
 Click the checkbox beside the `Post` class we have created, and click **Finish** button to generate the codes.
 
@@ -101,7 +101,7 @@ Next is generating the AngularJS UI for Post resoruces.
 
 Press **Ctrl+4**, search **scaffold** in the filter box, select **Scaffold: Generate**.
 
-![forge-generate-ui](ide-forge-generate-ui.png)
+![forge-generate-ui](https://github.com/hantsy/angularjs-ee7-sample/wiki/ide-forge-generate-ui.png)
 
 Select **AngularJS** as scaffold type.
 
@@ -121,23 +121,5 @@ Open the JBoss developer studio, and import the project into your workspace.
 
 After it is running, open browser and navigate [http://localhost:8080/angularjs-ee7-sample](http://localhost:8080/angularjs-ee7-sample).
 
-![forge.png](https://github.com/hantsy/angularjs-ee7-sample/wiki/jdev-run.png)
+![forge.png](https://github.com/hantsy/angularjs-ee7-sample/wiki/ide-run.png)
 
-## Tips
-
-1. In Forge console, try to hint **TAB** button to get available commands or options of a command. 
-
-2. By default, the generate pom.xml set Java version to 1.7 if you want to use 1.8, adjust it by `project-set-compiler-version` command.
-
-		$ project-set-compiler-version --source-version 1.8 --target-version 1.8
-
-3. On my local system, Forge is really a litle slow. Try increase the memory settings by add a `FORGE_OPTS` enviroment variable.
-
-   	
-		set FORGE_OPTS="-Xmx2048m"// Windows 
-		export FORGE_OPTS="-Xmx2048m"//Linux
-	
-	
-	
-	
-	
