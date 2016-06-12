@@ -9,4 +9,4 @@ Building a RESTful application with Java EE 7 and AngularJS
 
 #Building APIs
 
-* [Create a Java EE 7 project from Maven archteype](https://github.com/hantsy/angularjs-ee7-sample/wiki/basic)
+* [Create a Java EE 7 project from Maven archteype](https://github.com/hantsy/angularjs-ee7-sample/wiki/mvn-basic)
