@@ -1,13 +1,12 @@
-Building a Restful application with Java EE and AngularJS
+Building a RESTful application with Java EE 7 and AngularJS
 
-#Get feet wet
+#Getting Started
 
 * [Prerequisite](https://github.com/hantsy/angularjs-ee7-sample/wiki/prerequisite)
 * [Create a Java EE project by Jboss Forge](https://github.com/hantsy/angularjs-ee7-sample/wiki/forge)
-* [Create a Java EE project from IDE](https://github.com/hantsy/angularjs-ee7-sample/wiki/jdevstudio)
+* [Create a Java EE project from JBoss Developer Studio](https://github.com/hantsy/angularjs-ee7-sample/wiki/jdevstudio)
+* [Explore the codes](https://github.com/hantsy/angularjs-ee7-sample/wiki/codes)
 
-#Basic
+#Building APIs
 
-* [Explore the codes](https://github.com/hantsy/angularjs-ee7-sample/wiki/jdevstudio)
-
-#Evoluation
+* [Create a Java EE 7 project from Maven archteype](https://github.com/hantsy/angularjs-ee7-sample/wiki/basic)
