@@ -1,18 +1,24 @@
-#Create RESTful APIs
+#Building RESTful APIs
 
-In Java EE 7, Jaxrs is the standard specification for building RESTful API. In Jaxrs 2.0, a new Client API was introduced which it is easy to consume RESTful API, also provided an approach to test RESTful API.
+Jaxrs, part of Java EE 7, is the standard specification for building RESTful API. 
+
+In Jaxrs 2.0, a new Client API was introduced which it is easy to consume the third party RESTful APIs, also provides an approach to test RESTful API.
+
+
+## Overview
 
 What is REST? Please read [the dessertion from Doctor Roy Thomas Fielding](https://www.ics.uci.edu/~fielding/pubs/dissertation/top.htm) for details.
 
-## Overview of API design
+How to design REST API? There are much debate between **Contrat First** or **Code First** when you design APIs. I do not want to express which approach is right and reasonable. But use either of these approaches, you have to draft a hight level design for your APIs, even in your mind.
 
-There are much debate between **Contrat First** or **Code First** when you design APIs. I do not want to express which is right. But use either of these approaches, you have to draft a hight level design for your APIs, even in your mind.
+In this sample, the purpose is demostrating how to use Jaxrs to implements REST APIs. 
 
-For the operations of a blog system, which could provide APIs for:
+The following features are expected to be implemented.
 
 1. create new post.
 2. update existing post.
 3. query posts by inputing keyword.
+
 
 According to the convention of REST and HTTP protocol specification, the post APIs can be designed as the following table.
 
@@ -24,7 +30,9 @@ According to the convention of REST and HTTP protocol specification, the post AP
 |/posts/{id}|PUT|{'title':'test title','content':'test content'}|204|Update a post|
 |/posts/{id}|DELETE||204|Delete a post|
 
-Then I will code on it directly, and make the API desgin become true.
+Follow the Domain Driven Design and Java EE specifications, we will build the core domain objects via JPA Entity, and a Stateless EJB bean as Repository, a plain CDI bean acts as Application Service, and some POJOs implements Value Object.
+
+Next, we begin the project at creating the domain object.
 
 ##Create domain objects
 
@@ -63,7 +71,15 @@ I do not want to make things complex, in this sample, only one domain object wil
 
 	}
 
-If you have used JPA before, all of these fields in `Post` are easy to understand, beside `Data`, `Builder`, `NoArgsConstructor`, and `AllArgsConstructor` annotatotions. They are from [Lombok project](http://lombokproject.org), which will generate extra codes for the hosted class via Java complier annotation processor(a feature introduced in Java 5 in 2004) when compile the codes. 
+If you have used JPA before, all of these fields in `Post` are easy to understand.
+
+An JPA entity class must be annotated with `@Entity` annotation, and implements `Serializable` interface, and has a none argument constructor, and an identity field or property annotated with `@Id` annotation.
+
+`@Table(name = "posts")` specifies the table will be mapped to. And `@Column` is the column name in the table mapped to the annotated fields.
+
+`@NotBlank` is from Hibernate Validator, which will add some constraints to data when saving data into database.
+
+`Data`, `Builder`, `NoArgsConstructor`, and `AllArgsConstructor` annotatotions are from [Lombok project](http://lombokproject.org), which will generate extra codes for the hosted class via Java complier annotation processor(a feature introduced in Java 5 in 2004) when compile the codes. 
 
 `Data` will generate getters, setters, equals and hashCode, toString for `Post`. `Builder` will generate a `Builder` class in the 
 `Post` to build Post object in fluent API. `NoArgsConstructor` will generate a none argument constructor for `Post`, `AllArgsConstructor` will generate a constructor includs all fields of `Post` as arguments. 
@@ -78,7 +94,7 @@ Include lombok in the project classpath, edit the *pom.xml* and add dependency.
 
 **NOTE**: If you are using NetBeans IDE, till now the lombok is supported seamless. For the users of JBoss Developer Studio(and other Eclipse based IDEs) and Intellij IDEA, there are extra steps required, please see [Lombok project](http://lombokproject.org) to add Lombok support to your IDEs.
 
-Write a simple JUnit test for the `Post` and make sure the generated codes are working.
+Write a simple JUnit test case for the `Post` and make sure the generated codes are working.
 
 	public class PostTest {
 
@@ -113,7 +129,7 @@ Write a simple JUnit test for the `Post` and make sure the generated codes are w
 
 In the `assertEquals` statement, `getTitle` and `getContent` are used, which are not existed in the `Post` source code, but via Lombok's assistance, they are available in the compiled `Post` class. It is magic. 
 
-##Create repository
+##Create Repository
 
 Create a repository for Post, named `PostRepository` and use the a RDBMS database for the repository storage and provide features described in the first section:
 
@@ -177,7 +193,11 @@ The following is the content of `PostRepository`.
 
 The code is simple and stupid. Yeah, it is just a simple stateless EJB bean.
 
-A`@Stateless` annotated on the `PostRepository` is to get JTA transaction support automaticially. You maybe notice there is a `Post_`  used in the `findByKeyword` method, which is the JPA entity metadata and use for typesafe criteria query, it is a feature introduced in JPA 2.0. In this project it is generated by Hibernate metadata generator. Open `pom.xml`, search **hibernate-jpamodelgen** and you can find it.
+A`@Stateless` annotated on the `PostRepository` is to get JTA transaction support automaticially. 
+
+You maybe notice there is a `Post_`  used in the `findByKeyword` method, which is the JPA entity metadata and use for typesafe criteria query, it is a feature introduced in JPA 2.0. In this project it is generated by Hibernate metadata generator. 
+
+Open `pom.xml`, search **hibernate-jpamodelgen** and you can find it.
 
 	<dependency>
 		<groupId>org.hibernate</groupId>
@@ -301,18 +321,54 @@ Create a test for repository.
 		}
 	}	
 
-This is a Arquillian based test which requires to be run in Wildfly container.	
+This is a Arquillian based test which requires to be run in a Wildfly container.	
 
 Compare to the general JUnit test, there are some specific items.
 
-1. `RunWith(Arquillian.class)` points out it is a Arquillian test.
-2. Every Arquillian test requires a `@Deployment`, which includes the files will be packaged and deployed into the container for test.
+1. `RunWith(Arquillian.class)` annotation indicates is a Arquillian test and run with an Arquillian specific test runner.
+2. Every Arquillian test class requires a `@Deployment`, which includes the files will be packaged and deployed into the container for all tests.
 
-Run this the test with `arq-wildfly-remote` and ``arq-wildfly-managed`.
+And you have to add the dependencies to test scope.
+
+	<dependency>
+		<groupId>org.jboss.arquillian.junit</groupId>
+		<artifactId>arquillian-junit-container</artifactId>
+		<scope>test</scope>
+	</dependency>
+
+	<dependency>
+		<groupId>org.jboss.arquillian.protocol</groupId>
+		<artifactId>arquillian-protocol-servlet</artifactId>
+		<scope>test</scope>
+	</dependency>
+	
+The first is the basic dependency when use JUnit, you can also use TestNG with Arquillian. The second is the protocol used when Aruqillian test runner communicates with containers. For Wildfly, there are two available, jmx and servlet.
+
+
+	<dependency>
+		<groupId>org.jboss.shrinkwrap.resolver</groupId>
+		<artifactId>shrinkwrap-resolver-depchain</artifactId>
+		<scope>test</scope>
+		<type>pom</type>
+	</dependency>
+	
+**shrinkwrap** provides fluent APIs for packaging deployment archives.	
+
+Run this the test with `arq-wildfly-remote` and ``arq-wildfly-managed` profiles.
 
 	mvn clean test -Dtest=PostRepositoryTest -Parq-wildfly-managed`
 	
-It will perform the following steps.
+In JBoss Developer Studio, select **Maven**/**select Maven profiles** from project context menu.
+
+![Select Maven Profiles](https://github.com/hantsy/angularjs-ee7-sample/wiki/mvn-select-profiles.png)
+
+Select **Run as** in the test file context menu, and select **Arquillian JUnit Test**.
+
+![Select Maven Profiles](https://github.com/hantsy/angularjs-ee7-sample/wiki/run-as-arquillian.png)
+
+In NetBeans select config in the toolbar to switch to different Maven profiles directly.
+	
+When the test is running, it will perform the following steps.
 
 1. Download a copy of Wildfly server and extract the files and start Wildfly.
 2. Packaged the files specified in the `@Deployment` archive.
@@ -320,12 +376,20 @@ It will perform the following steps.
 4. Execute the test.
 5. Arquillian will gather the test result and take back to JUnit runner.
 6. Display the test result in JUnit view.
+
+As you see, JBoss Arquillian is very attractive when test Java EE components.
+
+1. The test will be run in a real world container.
+2. You can use `@Inject` etc features in test codes directly like in general CDI, EJB beans.
+3. You do not need to package all files to test, just select neccessary files to test somewhat.
 	
 Go to [JBoss Arquillian official website](http://arquillian.org) for more info about Arquillian. And read the [Arquillian Guide](http://arquillian.org/guides) if you are new to Arquillian.
 	
 ##Create Service
 
-Create a service to hanlding incoming request data, shake hands with the PostRepository. It could be add more features, such as raise some event to notify external service.
+Create a service to hanlding incoming request data, shake hands with the PostRepository. 
+
+It could be add more features in future, such as raise some events to notify external service.
 
 	@ApplicationScoped
 	public class BlogService {
@@ -577,15 +641,26 @@ Write a test for `BlogService`.
 
 	}
  
-It is a plain JUnit test, and use Mockito to mock the dependency(PostRepository) of `BlogService`.
+It is a plain JUnit test, but we use Mockito to mock the dependency(PostRepository) of `BlogService`.
+
+Add Mockito dependency into *pom.xml* file.
+
+	<dependency>
+		<groupId>org.mockito</groupId>
+		<artifactId>mockito-core</artifactId>
+		<version>${version.mockito}</version>
+		<scope>test</scope>
+	</dependency>
 
 Mockito provides a BDD varient, I demonstrates it in the `testGetPostByIdBDD()`.
 
 Please see the [Mockito website](http://mockito.org) for more details.
 
+Mock test just test the logic in the service, but it does not promise it is working when it is deployed into containers. You can also write another test like the PostRepository to verify it works in the Wildfly container.
+
 ##Create REST APIs
 
-The Jaxrs implementation in Wildfly is [Resteasy](http://www.resteasy.org). Most of case, I do not need the Resteasy specific APIs, and we are trying to use standard Jaxrs APIs.
+[Resteasy](http://www.resteasy.org) is the Jaxrs implementation in Wildfly application server. Most of case, I do not need the Resteasy specific APIs, and we are trying to use standard Jaxrs APIs as possible.
 
 Firstly, activiate Jaxrs in the application.
 
@@ -594,7 +669,7 @@ Firstly, activiate Jaxrs in the application.
 
 	}
 	
-All APIs are under prefix **/api**.	
+All RESTful APIs are serving under prefix **/api**.	
 
 Create RESTful APIs for Post, named `PostResource`.
 
@@ -809,7 +884,40 @@ Create a Arquillian test to verify the APIs in container.
 		}
 	}
 
-It is similar with the former version, but a little different, we run the test as Client mode, just like you call remote REST APIs in the container.
+Open *pom.xml*, and add Resteasy client to test scope.
+
+	<dependency>
+		<groupId>org.jboss.resteasy</groupId>
+		<artifactId>resteasy-client</artifactId>
+		<scope>test</scope>
+	</dependency>
+
+	<dependency>
+		<groupId>org.jboss.resteasy</groupId>
+		<artifactId>resteasy-jackson2-provider</artifactId>
+		<scope>test</scope>
+	</dependency>
+
+	<!-- Now we declare the dependencies needed by the jaxrs-client -->
+	<dependency>
+		<groupId>org.apache.httpcomponents</groupId>
+		<artifactId>httpclient</artifactId>
+		<scope>test</scope>
+	</dependency>
+
+	<dependency>
+		<groupId>commons-io</groupId>
+		<artifactId>commons-io</artifactId>
+		<scope>test</scope>
+	</dependency>	
+	
+Most of case, I only use JSON as the API exchange format, so add `resteasy-jackson2-provider`, and `httpclient` is used by Resteasy client.	
+	
+It is similar with the former version, but a little different.
+
+1. `@Deployment(testable = false)` indicates it does not run tests in containers.
+2. `@ArquillianResource` will inject the deployed Uri of the package to a `Uri` after the archived is deployed successfully.
+3. `@RunAsClient` tell test will be run as a Jaxrs client consumer, just like you invoke the remote REST APIs which served by the test deployment archive in the container.
 
 ## Summary
 
@@ -818,5 +926,6 @@ In this post, I created a simple Post APIs for CRUD operations, and also introdu
 * Use JUnit to test POJOs.
 * Use Mockito to test business logic and isolate the dependency with mock.
 * Use Arquillian to test features in a real container.
+
 
 
