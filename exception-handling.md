@@ -6,9 +6,11 @@ In this post, I will demonstrate how to handle exceptions and process input data
 
 When you design your software, you have to consider the exceptional path in the business logic. Every exception path can be described as an exception.
 
-For example, in a registeration case, when you fill a registeration form, user was taken by others, it should display the info when you submit the form. You can design a `UsernameWasTakenException` runtime exception, and throw it in the exception block in your business codes. And you have to handle this exception and response friendly message to the client in your APIs.
+For example, in a registeration case, when you fill a registeration form, user was taken by others, it should display the info when you try to submit the form. 
 
-In this blog sample, assume when a user access a none-existing blog entry. 
+In the software design view, you can create a `UsernameWasTakenException` runtime exception to describe this case, and throw it in the exception block in your business code. And you have to handle this exception and response friendly message to the client in your APIs.
+
+In this blog sample, assume when a user access a none-existing blog entry, it should notify the user the blog entry is not found. 
 
 Create a `ResourceNotFoundException` class for general case.
 
@@ -33,9 +35,9 @@ Throw the exception in the `BlogService`.
 	}
 	return post;
 	
-When you get a post by id, update a post by id, and delete a post by id, you should check the existence of the Post according to the id.
+When you get a post by id, update a post by id, or delete a post by id, it should check the existence of the Post according to the given id.
 
-Now test it.
+Now write test codes to verify a `ResourceNotFoundException` is thrown when a blog entry(Post) is not found.
 
 Add three test cases for the above case, verify a `ResourceNotFoundException` is caught in the executing phase.
 
@@ -75,7 +77,7 @@ Add three test cases for the above case, verify a `ResourceNotFoundException` is
         verify(posts, times(1)).findById(anyLong());
     }
 
-In the `PostResource`, the `BlogService` is invoked, it could throw `ResourceNotFoundException` at runtime. Jaxrs provides `ExceptionMapper` to process the exception and tranform it to `Response` to client.
+In the `PostResource`, the `BlogService` is injected and invoked to handle client request, it could throw `ResourceNotFoundException` at runtime. Jaxrs provides `ExceptionMapper` to process the exception and tranform it to `Response` to client.
 
 	@Provider
 	public class ResourceNotFoundExceptionMapper implements ExceptionMapper<ResourceNotFoundException> {
@@ -89,7 +91,7 @@ In the `PostResource`, the `BlogService` is invoked, it could throw `ResourceNot
 
 	}
 	
-When `ResourceNotFoundException` is caught, wrap the result as a `Response` to the client, return 404 status code  and the exception message as body.	
+When `ResourceNotFoundException` is caught, wrap the result as a `Response` to the client, return 404 status code and the exception message as body.	
 
 Add test codes in the `PostResourceTest` to verify if it happens.
 
@@ -153,22 +155,22 @@ And register it in the Jaxrs client, in the test code.
 
 	client.register(ResourceNotFoundExceptionMapper.class);
 
-## Validation the input data			
+## Validate request data			
 
-In the Jaxrs 2.0, Bean validation is worked well with Jaxrs. It can validate method arguments, and return result of a method in Jaxrs.
+In the Jaxrs 2.0, Bean validation works well with Jaxrs. It can validate method arguments and return result of a method.
 
-	* For request data, it could return a 400(Bad request) when it is invalid.
-	* For the return result of a method, it could return a 500(server error).
+	* For request data, it should return a 400(Bad request) when it is invalid.
+	* For the return result of a method, it should return a 500(server error) whend the validation failed.
 	
 Every subclass of `ValditaionExcpetion` esp the `ConstraintViolationException` should be caught and trigger the handler to handle it.
 
 Resteasy has a built-in `ExceptionMapper`(org.jboss.resteasy.api.validation.ResteasyViolationExceptionMapper) for the `ResteasyViolationException` which is a subclass of `ConstraintViolationException`. 
 
-NOTE: Befor Resteasy 3.0.12, `ResteasyViolationException` just implemented interface `ValidationException`, but did not extend `ConstraintViolationException`. You have to handle the Resteasy specific `ResteasyViolationException` to the validation exceptions. Luckily, Resteasy 3.0.14 is shipped wtih Wildfly 10, which allow you process the exception like other containers, such as Glassfish.
+NOTE: Befor Resteasy 3.0.12, `ResteasyViolationException` just implemented interface `ValidationException`, but did not extend `ConstraintViolationException`. You have to handle the Resteasy specific `ResteasyViolationException` to the validation exceptions. Luckily, Resteasy 3.0.14 is shipped wtih Wildfly 10, which allow you process the exceptions as in other containers, such as Glassfish.
 
 When a `ConstraintViolationException` caught, it will be converted to the Resteasy specific `ResteasyViolationException` and generate a report to the client.
 
-In this sample, I will create a `ExceptionMapper` to handle  `ConstraintViolationException` and wrap the exception into friendly messages.
+In this sample, I will create a `ExceptionMapper` to handle  `ConstraintViolationException` and wrap the exception into friendly messages to client.
 
 	public class ValidationExceptionMapper implements ExceptionMapper<ValidationException> {
 
@@ -265,7 +267,7 @@ In this sample, I will create a `ExceptionMapper` to handle  `ConstraintViolatio
 
 	}
 
-In this sample, use a `ValidationError` to wrap the messages to client.
+In this sample, use a `ValidationError` to wrap the exception messages.
 
 	@Getter
 	@Setter
@@ -296,7 +298,7 @@ In this sample, use a `ValidationError` to wrap the messages to client.
 		}
 	}
 
-Add a `@Valid` to the method arguments, eg. Add `@Valid` to save method, validate the request body when saving the `PostForm`.
+Add a `@Valid` annoatation to the method arguments, eg. Add `@Valid` to `save` method, which will validate the request body when saving the `PostForm`.
 
     @POST
     @Consumes(value = MediaType.APPLICATION_JSON)
@@ -304,7 +306,7 @@ Add a `@Valid` to the method arguments, eg. Add `@Valid` to save method, validat
 		//...
     }
 	
-And the `PostForm`, add some Bean validation constraint annotations on the fields.
+And in the `PostForm`, add some Bean validation constraint annotations on the fields.
 
 	public class PostForm implements Serializable {
 
@@ -320,7 +322,7 @@ And the `PostForm`, add some Bean validation constraint annotations on the field
 
 	}
 
-Test it.
+Add a new test case in the `PostResourceTest` to verify it.
 
     @Test
     @RunAsClient
