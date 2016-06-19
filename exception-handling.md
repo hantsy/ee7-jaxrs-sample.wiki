@@ -166,7 +166,7 @@ Every subclass of `ValditaionExcpetion` esp the `ConstraintViolationException` s
 
 Resteasy has a built-in `ExceptionMapper`(org.jboss.resteasy.api.validation.ResteasyViolationExceptionMapper) for the `ResteasyViolationException` which is a subclass of `ConstraintViolationException`. 
 
-NOTE: Befor Resteasy 3.0.12, `ResteasyViolationException` just implemented interface `ValidationException`, but did not extend `ConstraintViolationException`. You have to handle the Resteasy specific `ResteasyViolationException` to the validation exceptions. Luckily, Resteasy 3.0.14 is shipped wtih Wildfly 10, which allow you process the exceptions as in other containers, such as Glassfish.
+**NOTE**: Befor Resteasy 3.0.12, `ResteasyViolationException` just implemented interface `ValidationException`, but did not extend `ConstraintViolationException`. You have to handle the Resteasy specific `ResteasyViolationException` to process the validation exceptions. Luckily, Resteasy 3.0.14 is shipped wtih Wildfly 10, in which `ResteasyViolationException` is refactored and subclassed from `ConstraintViolationException`. Thus it allow you process the exceptions as in other containers, such as Glassfish.
 
 When a `ConstraintViolationException` caught, it will be converted to the Resteasy specific `ResteasyViolationException` and generate a report to the client.
 

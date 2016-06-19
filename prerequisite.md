@@ -15,7 +15,7 @@ Optionally, you can set **M2\_HOME** environment varible, and also do not forget
 
 ##Wildfly 10
 
-Download a copy of Wildfly from [Wildfly website](httpw://www.wildfly.org), the latest version is 10.0.0.Final.
+Download a copy of Wildfly from [Wildfly website](httpw://www.wildfly.org), at the moment the latest version is 10.0.0.Final.
 
 Extract the files into your local syste.
 
@@ -23,23 +23,24 @@ Setup JBOSS_HOME environment variable, the location points to the Wildfly root f
 
 ##JBoss Developer Studio
 
-JBoss Developer Studio is a Java EE integrated development environment based on Eclipse. 
+Most of the time, I used Maven as build tools, so there is no specific requirements for the development tools. But JBoss Developer Studio is highly recommended, it integreats many JBoss features and eases the Java EE development.
 
-You can download a copy of JBoss Developer Studio from [JBoss.org](http://jboss.org), at the moment I am writing this post, the latest version is 9.0.GA. 
+JBoss Developer Studio is a Java EE integrated development environment based on Eclipse. You can install the produciton ready JBoss Developer Studio direclty or install JBoss tools plugin into your existing Eclipse IDE.
 
-Install the jar via `java -jar` command.
+1. You can download a copy of JBoss Developer Studio from [JBoss.org](http://jboss.org), at the moment I am writing this post, the latest version is 9.1.GA. 
 
-    java -jar jdevstudio-xxx.jar
-	
-It will start the Installer which will guide you to install the JBoss Developer Studio into your local system step by step.
+	Install the jar via `java -jar` command.
 
-Or install the **JBoss Tools** from Eclipse Market.
+		java -jar jdevstudio-xxx.jar
+		
+	It will start the Installer which will guide you to install the JBoss Developer Studio into your local system step by step.
 
-1. Download a copy of **Eclipse Java EE Bundle** from [eclipse.org](http://eclipse.org), then extract the files into your local system.
-2. Start **Eclipse IDE**.
-3. Open **Eclipse Market** from **Help** menu.
-4. Search **JBoss Tools** and click **install** button to install it into your Eclipse IDE.
+2. Or install the **JBoss Tools** from Eclipse Market if you want to install from a Eclipse IDE.
 
-Both way you will get the JBoss development tools installed.  I will call development tools **IDE** either you are using JBoss Developer Studio or you are using a Eclipse+JBoss Tools plugin.
+	1. Download a copy of **Eclipse Java EE Bundle** from [eclipse.org](http://eclipse.org), then extract the files into your local system.
+	2. Start **Eclipse IDE**.
+	3. Open **Eclipse Market** from **Help** menu.
+	4. Search **JBoss Tools** and click **install** button to install it into your Eclipse IDE.
 
-But we are using Maven as build tools, so you can use your favorite IDE.
+Both way you will get the JBoss development tools installed.  I assume you have already installed the JBoss tools, and I will motion it as **Eclipse** in the further posts, either you are using JBoss Developer Studio or you are using a Eclipse+JBoss Tools plugin.
+
