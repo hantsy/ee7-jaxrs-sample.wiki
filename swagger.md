@@ -8,8 +8,8 @@ Swagger is evolved, in the version 2.0, it provides **Contract First** capabilit
 
 There are some competitor in the API design area.
 
-*[RAML(RESTful API Modeling Language)](http://raml.org)
-*[Open API](https://openapis.org/)
+* [RAML(RESTful API Modeling Language)](http://raml.org)
+* [Open API](https://openapis.org/)
 
 All of above provide visual editor to compose API details.
 
@@ -104,4 +104,10 @@ In the explore locaiton, input the value **http://localhost:8080/blog-api/swagge
 You will see the following screen.
 
 ![Swagger UI](https://github.com/hantsy/angularjs-ee7-sample/wiki/swagger-ui.png)
+
+Open [Swagger online editor](http://editor.swagger.io), import the swagger.json, it tranforms the file to YAML format in editor, and you can modify it and preview the generated document.
+
+![Swagger IO editor](https://github.com/hantsy/angularjs-ee7-sample/wiki/swagger-io.png)
  
+In this sample, the maven plugin does not recognize the return type of the post list. I added `PostDetails` definition in the editor, you can see the result the preview panel.
+
