@@ -10,6 +10,7 @@ Building a RESTful application with Java EE 7 and AngularJS
 
 * [Create a Java EE 7 project from Maven archteype](https://github.com/hantsy/angularjs-ee7-sample/wiki/1-create-project-from-maven)
 * [Build RESTful APIs with Jaxrs](https://github.com/hantsy/angularjs-ee7-sample/wiki/2-build-rest-api)
+* [Test Java EE application](https://github.com/hantsy/angularjs-ee7-sample/wiki/2a-test-javaee)
 * [Exception handling and validation](https://github.com/hantsy/angularjs-ee7-sample/wiki/3-exception-handling)
 * [Visualize APIs with Swagger UI](https://github.com/hantsy/angularjs-ee7-sample/wiki/4-swagger)
 
