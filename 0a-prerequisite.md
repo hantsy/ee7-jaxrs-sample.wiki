@@ -22,7 +22,7 @@ Download the latest Apache Maven from [http://maven.apache.org](http://maven.apa
 
 Optionally, you can set **M2\_HOME** environment varible, and also do not forget to append *&lt;Maven Installation dir>/bin* your **PATH** environment variable.  
 
-##Wildfly 10
+##Wildfly 10 or JBoss EAP 7
 
 Wildfly 10 is a Java EE 7 compatible container, and ship with the latest JBoss open source technologies.
 
@@ -32,13 +32,17 @@ Extract the files into your local syste.
 
 Setup *JBOSS_HOME* environment variable, the location points to the Wildfly root folder.
 
+JBoss EAP is the commercial version of Wildfly, it is highly recommended to use in produciton environment, and you can get Redhat professional service it you bought it.
+
+JBoss EAP can be used in development purpose under Redhat Developer Program, you can download a copy from [https://developers.redhat.com](https://developers.redhat.com).
+
 ##JBoss Developer Studio
 
 Most of the time, I used Maven as build tools, so there is no specific requirements for the development tools. But JBoss Developer Studio is highly recommended, it integreats many JBoss features and eases the Java EE development.
 
 JBoss Developer Studio is a Java EE integrated development environment based on Eclipse. You can install the produciton ready JBoss Developer Studio direclty or install JBoss tools plugin into your existing Eclipse IDE.
 
-1. You can download a copy of JBoss Developer Studio from [JBoss.org](http://jboss.org), at the moment I am writing this post, the latest version is 9.1.GA. 
+1. You can download a copy of JBoss Developer Studio from [JBoss.org](http://jboss.org), at the moment I am writing this post, the latest version is 10.0.0.GA. 
 
 	Install the jar via `java -jar` command.
 
