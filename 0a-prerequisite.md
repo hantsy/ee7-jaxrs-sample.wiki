@@ -32,9 +32,9 @@ Extract the files into your local syste.
 
 Setup *JBOSS_HOME* environment variable, the location points to the Wildfly root folder.
 
-JBoss EAP is the commercial version of Wildfly, it is highly recommended to use in produciton environment, and you can get Redhat professional service it you bought it.
+JBoss EAP is the commercial version of Wildfly, it is highly recommended to use in produciton environment, and you can get Redhat professional service if you bought it. Redhat have just released the newest JBoss EAP 7 in the 2016 DevNation conference.
 
-JBoss EAP can be used in development purpose under Redhat Developer Program, you can download a copy from [https://developers.redhat.com](https://developers.redhat.com).
+JBoss EAP can be used for development purpose under Redhat Developer Program, after a simple registration in redhat.com, you can download a copy from [https://developers.redhat.com](https://developers.redhat.com) without any cost for study purpose.
 
 ##JBoss Developer Studio
 
