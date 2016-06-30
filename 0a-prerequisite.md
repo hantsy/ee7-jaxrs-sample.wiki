@@ -3,7 +3,16 @@
 
 ##Java 8
 
-Java 8 is required, Oracle Java 8 is recommended. Go to [Oracle Java website](http://java.oracle.com) to download it and install into your system. 
+Java 8 is required, you can select OpenJDK or Oracle Java 8.
+
+Under linux system, OpenJDK is easy to install via system package manage tools.
+
+	apt-get install openjdk-8				//debian or ubuntu
+	yum install java-1.8.0-openjdk-devel	//redhat
+
+For Windows, Redhat have just released OpenJDK 8 for Windows 8+. Download a copy of [OpenJDK 8 from Redhat Developers website](http://developers.redhat.com/products/openjdk/overview/) and install it into your system. 
+
+For most of users, Oracle Java 8 is highly recommended. Go to [Oracle Java website](http://java.oracle.com) to download it and install into your system. 
  
 Optionally, you can set **JAVA\_HOME** environment variable and add *&lt;JDK installation dir>/bin* in your **PATH** environment variable.
 
@@ -15,11 +24,13 @@ Optionally, you can set **M2\_HOME** environment varible, and also do not forget
 
 ##Wildfly 10
 
+Wildfly 10 is a Java EE 7 compatible container, and ship with the latest JBoss open source technologies.
+
 Download a copy of Wildfly from [Wildfly website](httpw://www.wildfly.org), at the moment the latest version is 10.0.0.Final.
 
 Extract the files into your local syste.
 
-Setup JBOSS_HOME environment variable, the location points to the Wildfly root folder.
+Setup *JBOSS_HOME* environment variable, the location points to the Wildfly root folder.
 
 ##JBoss Developer Studio
 
