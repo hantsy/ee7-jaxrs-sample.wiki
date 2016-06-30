@@ -1,14 +1,12 @@
 #Test Java EE application
 
-One of the mainly reasons that the Java developers love Spring is testing Spring applications are very easy. In a Spring based application, most of Spring beans can be tested without container, like test a POJO, sometime we call it **test out of container**.
+One of the mainly reasons that Java developers love Spring is testing Spring applications are very easy. In a Spring based application, most of Spring beans can be tested like test a POJO without a container, sometime we call it **test out of container**.
 
-But Java EE specs are tined in a container which caused testing Java EE components to become diffcult. 
+But most of Java EE specs are tied with a container which cause testing Java EE components are diffcult, untill [JBoss Aruqillian](https://arquillian.org) is born and overcome this barrier, which make Java EE testing become easy in container.
 
-[JBoss Aruqillian](https://arquillian.org) was born to overcome this barrier, which make Java EE testing become easy in container.
+In this post, I will try to use Arquillian to the Java EE components created in the early posts. Go to [JBoss Arquillian official website](http://arquillian.org) for more info about Arquillian and read the [Arquillian Guide](http://arquillian.org/guides) if you are new to Arquillian.
 
-In this post, I will use Arquillian to the Java EE components created in the early posts. Arquillian supports Junit and TestNG test runner, I prefer JUnit, and I also like use Mockito to test some business logic in an isolated environment. 
-
-Go to [JBoss Arquillian official website](http://arquillian.org) for more info about Arquillian. And read the [Arquillian Guide](http://arquillian.org/guides) if you are new to Arquillian.
+I also use JUnit to test the POJOs, and use Mockito to mock the dependencies and test service class.
 
 ##Test POJO
 
