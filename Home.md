@@ -13,5 +13,6 @@ Building a RESTful application with Java EE 7 and AngularJS
 * [Test Java EE application](https://github.com/hantsy/angularjs-ee7-sample/wiki/2a-test-javaee)
 * [Exception handling and validation](https://github.com/hantsy/angularjs-ee7-sample/wiki/3-exception-handling)
 * [Visualize APIs with Swagger UI](https://github.com/hantsy/angularjs-ee7-sample/wiki/4-swagger)
+* [Authentication and Authorization](https://github.com/hantsy/angularjs-ee7-sample/wiki/5-security)
 
 #Create Frontend UI
