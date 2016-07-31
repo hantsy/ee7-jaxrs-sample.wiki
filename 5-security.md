@@ -83,6 +83,22 @@ Assume there are two roles will consume these APIs.
 	```
 	
 	**NOTE**: Createa an application user for test. The resule will be written into *application-users.properties* and *application-roles.properties* under *wildfly/standalone/configuration* and *wildfly/domain/configuration*.
+	
+	The content of `application-users.properties`.
+	
+	```
+	testuser=c4ae795ffa8c6342017e5a49d1ba03d6
+	```
+	
+	The key is the username of the user we just created, the password is HEX(MD5(password)).
+	
+	The content of `application-roles.properties`.
+	
+	```
+	testuser=ROLE_USER
+	```
+	
+	The key is the username, and value is the roles belongs to. 
 
 3. Deploy project into the running Wildfly.
 
@@ -109,6 +125,130 @@ The security config will be stranfered into EJB context. So you can use JAAS ann
 			@RolesAllowed("ROLE_USER")
 			public void simpleMethod(){...}
 		}
+		
+Write a simple test to verify if the authentication works.
+
+```java
+@RunWith(Arquillian.class)
+public class BasicAuthTest {
+
+    private static final Logger LOG = Logger.getLogger(PostResourceTest.class.getName());
+
+    @Deployment(testable = false)
+    public static WebArchive createDeployment() {
+
+        File[] extraJars = Maven.resolver().loadPomFromFile("pom.xml")
+            .resolve(
+                "org.projectlombok:lombok:1.16.8",
+                "org.modelmapper:modelmapper:0.7.5",
+                "org.apache.commons:commons-lang3:3.4",
+                "com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.6.3"
+            )
+            .withTransitivity()
+            .asFile();
+
+        final WebArchive war = ShrinkWrap.create(WebArchive.class, "test.war")
+            .addAsLibraries(extraJars)
+            .addClasses(DTOUtils.class, Fixtures.class)
+            //domain.support package.
+            .addPackage(AbstractEntity.class.getPackage())
+            //domain.convert package.
+            .addPackage(LocalDateConverter.class.getPackage())
+            .addClasses(
+                Post.class,
+                Post_.class,
+                PostRepository.class,
+                Comment.class,
+                Comment_.class,
+                CommentRepository.class
+            )
+            //add service classes
+            .addClasses(BlogService.class,
+                ResourceNotFoundException.class,
+                PostForm.class,
+                PostDetail.class,
+                CommentForm.class,
+                CommentDetail.class
+            )
+            //Add JAXRS resources classes
+            .addClasses(
+                JaxrsActiviator.class,
+                PostResource.class,
+                CommentResource.class,
+                JacksonConfig.class,
+                ResourceNotFoundExceptionMapper.class,
+                ValidationExceptionMapper.class,
+                ValidationError.class,
+                CustomBeanParamProvider.class//,
+               // BasicAuthentication.class
+            )
+            // .addAsResource("test-log4j.properties", "log4j.properties")
+            //Add JPA persistence configration.
+            //WARN: In a war package, persistence.xml should be put into /WEB-INF/classes/META-INF/, not /META-INF
+            .addAsResource("META-INF/test-persistence.xml", "META-INF/persistence.xml")
+            // Enable CDI
+            .addAsWebInfResource(EmptyAsset.INSTANCE, "beans.xml")
+            
+ //           .addAsWebInfResource("jboss-web.xml", "jboss-web.xml")
+            
+            .addAsWebInfResource("test-web.xml", "web.xml");
+        //  .addAsWebInfResource("test-jboss-deployment-structure.xml", "jboss-deployment-structure.xml");
+
+        LOG.log(Level.INFO, "war to string @{0}", war.toString());
+        return war;
+    }
+
+    @ArquillianResource
+    private URL base;
+
+    private Client client;
+
+    @Before
+    public void setup() throws MalformedURLException {
+        client = ClientBuilder.newClient();
+        client.register(JacksonConfig.class);
+        client.register(ResourceNotFoundExceptionMapper.class);
+        client.register(ValidationExceptionMapper.class);
+    }
+
+    @After
+    public void teardown() throws MalformedURLException {
+        client.close();
+    }
+
+    private static final String TITLE = "test_title";
+    private static final String CONTENT = "test_content";
+
+    @Test
+    @RunAsClient
+    public void getPostsWithWrongPasswordShouldReturn401() throws MalformedURLException {
+
+        LOG.log(Level.INFO, "base url @{0}", base);
+
+        client.register(new BasicAuthentication("testuser", "testuser1234"));
+
+        //get all posts
+        final WebTarget targetGetAll = client.target(URI.create(new URL(base, "api/posts").toExternalForm()));
+        final Response resGetAll = targetGetAll.request().accept(MediaType.APPLICATION_JSON_TYPE).get();
+        assertEquals(401, resGetAll.getStatus());
+    }
+
+    @Test
+    @RunAsClient
+    public void getPostsWithCorrectPasswordShouldReturn200() throws MalformedURLException {
+
+        client.register(new BasicAuthentication("testuser", "testuser123"));
+
+        //get all posts
+        final WebTarget targetGetAll = client.target(URI.create(new URL(base, "api/posts").toExternalForm()));
+        final Response resGetAll = targetGetAll.request().accept(MediaType.APPLICATION_JSON_TYPE).get();
+        assertEquals(200, resGetAll.getStatus());
+    }
+
+}
+``` 		
+
+In the test `getPostsWithCorrectPasswordShouldReturn200()`, register a `BasicAuthentication` to build HTTP Basic authentication and add to HTTP request header.
 	
 *HTTP BASIC* is a very simple authentication, it just adds an authorization header to HTTP request. The secure part is consist of a "username:password" pair base64 encoded string.
 
