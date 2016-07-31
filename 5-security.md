@@ -84,10 +84,10 @@ Assume there are two roles will consume these APIs.
 	
 	**NOTE**: Createa an application user for test. The resule will be written into *application-users.properties* and *application-roles.properties* under *wildfly/standalone/configuration* and *wildfly/domain/configuration*.
 
-3. Deploy the project into the running Wildfly.
+3. Deploy project into the running Wildfly.
 
-	* You can execute command `mvn clean wildfly:deploy` in the project folder to deploy the application by maven wildfly plugin.
-	* Or run `mvn clean package` and wait for application is packaged as a war in the *target* folde. Then copy this war to *wildfly/standalone* folder.
+	* Run `mvn clean wildfly:deploy` in the project folder to deploy the application by maven wildfly plugin automaticially.
+	* Or run `mvn clean package` to build the project and package it as a war in the *target* folde. Then copy this war to *wildfly/standalone* folder manually.
 	
 4. Open your favorite browser, navigate to *http://localhost:8080/blog-api/api*. You will see prompt shown in brower window which requires username and password to access the typed url.
 
@@ -114,9 +114,11 @@ The security config will be stranfered into EJB context. So you can use JAAS ann
 
 	Authorization:Basic base64(username:password)
 	
-In the above steps, the user info are stored in properties files, they also can be stored in RDBMS etc, thus in our application a client can register a user. I have described the steps in [another sample](https://github.com/hantsy/signup-app). 
+In the above steps, the user info are stored in properties files, they also can be stored in RDBMS etc, thus in our application a client can register a user. I have described the steps in [my another sample](https://github.com/hantsy/signup-app). 
 
+Get source codes from my Github account, and try it yourself.
 
+https://github.com/hantsy/angularjs-ee7-sample
 
 
 
