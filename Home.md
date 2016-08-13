@@ -19,7 +19,7 @@ Building a RESTful application with Java EE 7 and AngularJS
 # Scale up applications
 
 * [JWT token based authentication](https://github.com/hantsy/angularjs-ee7-sample/wiki/5a-security-jwt)
-* [JWT and CDI](https://github.com/hantsy/angularjs-ee7-sample/wiki/5a-security-cdi)
+* [JWT and CDI](https://github.com/hantsy/angularjs-ee7-sample/wiki/5b-security-cdi)
 * [CORS](https://github.com/hantsy/angularjs-ee7-sample/wiki/cors)
 * [Apache Deltaspike](https://github.com/hantsy/angularjs-ee7-sample/wiki/deltaspike)
 * [Java 8 alignment](https://github.com/hantsy/angularjs-ee7-sample/wiki/java8)
