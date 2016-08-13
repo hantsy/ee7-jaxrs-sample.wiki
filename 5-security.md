@@ -254,7 +254,7 @@ In the test `getPostsWithCorrectPasswordShouldReturn200()`, register a `BasicAut
 
 	Authorization:Basic base64(username:password)
 	
-In the above steps, the user info are stored in properties files, they also can be stored in RDBMS etc, thus in our application a client can register a user. I have described the steps in [my another sample](https://github.com/hantsy/signup-app). 
+In the above steps, the user info are stored in properties files, they also can be stored in RDBMS etc, thus in our application a client can register a user. I have described the steps in [my another sample](https://github.com/hantsy/signup-app). You can also refer [this blog entry](http://blog.eisele.net/2015/01/jdbc-realm-wildfly820-primefaces51.html).
 
 Get source codes from my Github account, and try it yourself.
 

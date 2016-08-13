@@ -1,4 +1,4 @@
-#Authentication and Authorization:JWT
+#Authentication and Authorization:JWT and JAAS
 
 HTTP Basic is simple and stupid, but it is considered as a unsecure solution even you are using HTTPS protocol. A base64 encoded string is too easy to be decoded by hackers.
 
@@ -216,9 +216,9 @@ public class AuthenticationFilter implements ContainerRequestFilter {
 
 `AuthenticationFilter` implements `ContainerRequestFilter` which has `filter` method declaration.
 
-	```java
-	public void filter(ContainerRequestContext requestContext) throws IOException {}
-	```
+```java
+public void filter(ContainerRequestContext requestContext) throws IOException {}
+```
 
 It is very similar with Servlet Filter.
 
@@ -288,6 +288,7 @@ It is a `@NameBinding` which will be applied on the target Jaxrs resources to in
 
 Lets add `Secured` to `PostResource` to describe how to use it. I add `@Secured({Role.USER})` at class level and `    @Secured({Role.ADMIN})` at method level. Ideally, the `Secured` configuration on delete method will omit the configuration on class.
 
+```java
 @RequestScoped
 @Path("posts")
 @Secured({Role.USER})
@@ -300,6 +301,7 @@ public class PostResource {
 		//...
     }
 }
+```
 	
 Till now, if user is authenticated, posts resources will be allowed to access. But it does not check the role.
 
@@ -597,6 +599,10 @@ public class JwtTokenAuthentication implements ClientRequestFilter {
 ```
 
 It is a `ClientRequestFilter`, Jaxrs client register this filter, and it will be applied in the further steps.
+
+```java
+ client.register(new JwtTokenAuthentication(token.getToken()));
+```
 
 `/api/posts` is allowed now, but `/api/posts/{id}` requires a `ADMIN` role, it will fail and return a 403 status.
 	

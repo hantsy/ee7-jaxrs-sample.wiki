@@ -15,6 +15,7 @@ Building a RESTful application with Java EE 7 and AngularJS
 * [Visualize APIs with Swagger UI](https://github.com/hantsy/angularjs-ee7-sample/wiki/4-swagger)
 * [Authentication and Authorization](https://github.com/hantsy/angularjs-ee7-sample/wiki/5-security)
 * [JWT token based authentication](https://github.com/hantsy/angularjs-ee7-sample/wiki/5a-security-jwt)
+* [JWT and CDI](https://github.com/hantsy/angularjs-ee7-sample/wiki/5a-security-cdi)
 
 
 #Create Frontend UI
