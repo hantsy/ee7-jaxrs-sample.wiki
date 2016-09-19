@@ -1,19 +1,20 @@
 # Aligned with Java 8
 
-Lots of features are added into Java 8, such as new DateTime(JSR310), Streams, etc. But Java EE 7 is designated to Java 7. 
+There are lots of features added into Java 8, such as new DateTime(JSR310), Streams, etc. 
 
-Nowdays, most of application server, such as Glassfish, Wildlfy are compatilble with Java 8, thus means you can use Java 8 syntax directly, such as function programming features, Lambda, Function etc. But we have to wait for the official supports for DateTime, Streams in the next Java EE specifications.
+But Java EE 7 is designated to Java 7. 
 
-JAXRS, JPA provides provides extention APIs, thus we can define our Converters to process Java 8 DateTime.
+Nowdays, most of application servers, such as Glassfish, Wildfly are compatilble with Java 8, thus means you can use Java 8 language syntax in codes directly, such as function programming features, Lambda, Function etc. But we have to wait for the official supports for new APIs added in Java 8 DateTime, Streams in the next Java EE 8 specifications.
+
+JAXRS 2 and JPA 2.1 provides simple extention APIs, thus we can define our Converters to process Java 8 DateTime types.
 
 Hibernate 5.2 supports Java 8 natively, including Java 8 DateTime APIs as data type, and Streams API for query.
 
 ### DateTime support in REST APIs
 
-JAXRS provides `ParamConverterProvider` to convert presentational string to target object type of back bean.
+JAXRS provides a `ParamConverterProvider` to convert presentational string to target object type of the backend bean.
 
-
-An example of processing Java 8 `LocalDateTime`.
+The following is an example of processing Java 8 `LocalDateTime`.
 
 ```java
 @Provider
@@ -50,15 +51,17 @@ public class CustomBeanParamProvider implements ParamConverterProvider {
 
 ```
 
-`@Provider` will tell JAXRS container to register `ParamConverterProvider` automaticially at runtime.
+`@Provider` annotation will tell JAXRS container to register `ParamConverterProvider` automaticially at runtime.
 
-With this converter, a `LocalDateTime` object can be converted to standard Javascript Date JSON string, eg, 2016-08-19T10:45:33.100Z. which can be recognized by Javascript without any extra steps in client browsers.
+With this converter, a `LocalDateTime` object can be converted to standard Javascript Date JSON string in presentational view, eg, 2016-08-19T10:45:33.100Z. which can be recognized by Javascript without any extra steps in client browsers.
 
-Follow the aboving codes, it is easy to add others Java 8 DateTime type supports, such as `OffsetDateTime`, `LocalDate`.
+Follows the aboving codes, it is easy to add others Java 8 DateTime type supports, such as `OffsetDateTime`, `LocalDate` etc.
 
 ### DateTime in JPA
 
-Currently the data types can be applied on columns based on Java 7, Java 8 DateTime types are not supported. But JPA 2.1 provides a simple `AttribureConveter` APIs to convert the JPA unknown type to existed JPA Type and inverse. More details about the `AttributeConverter`, read my early post about [JPA 2.1: Attribute Converter](https://github.com/hantsy/ee7-sandbox/wiki/jpa-converter).
+Currently the data types can be applied on fields of an Entity are based on Java 7, Java 8 DateTime types are not supported. 
+
+But JPA 2.1 provides a simple `AttribureConveter` APIs to convert the JPA unknown type to existed JPA Type, and inverse. More details about JPA  `AttributeConverter`, read my early post about [JPA 2.1: Attribute Converter](https://github.com/hantsy/ee7-sandbox/wiki/jpa-converter).
 
 The following is an example for converting between Java 8 `LocalDate` and `java.sql.Date`.
 
@@ -79,25 +82,25 @@ public class LocalDateConverter implements AttributeConverter<LocalDate, Date> {
 }
 ```
 
-In your Entity class, you can declare a `LocalDate` type field directly like other `@Basic` fields.
+In the Entity class, you can declare a `LocalDate` type field directly like other `@Basic` fields.
 
 ```java
 private LocalDate createdDate;
 ```
 
-Before it is persisted into database, it will be converted to `java.sql.Date` which is supported by JPA 2.1. And when read the value from database, it will be converted to expected `LocalDate` type before it is returned.
+Before it is persisted into database, it will be converted to `java.sql.Date` which is supported by JPA 2.1. And when read its value from database, it will be converted to expected `LocalDate` type before it is returned to users.
 
 ### Hibernate 5.2
 
 In Hibernate 5.2, Java 8 support(`hibernate-java8`) is merged into `hibernate-core` artifact, it means Java 8 is supported by default.
 
-Wildfly 10 ships Hibernate 5.1.x, you have to upgrade to Hibenate to experience this feature.
+Wildfly 10 ships Hibernate 5.1.x, you have to upgrade to Hibenate 5.2 to experience this feature.
 
 Follows [Upgrade Hibernate in Wildfly](http://in.relation.to/2016/07/07/updating-hibernate-orm-in-wildfly/) to upgrade to Hibernate 5.2.
 
 1. Download a copy of [JBoss Module ready Hibernate distribution](http://search.maven.org/remotecontent?filepath=org/hibernate/hibernate-orm-modules/5.2.1.Final/hibernate-orm-modules-5.2.1.Final-wildfly-10-dist.zip).
-2. Unzip to Wildfly moudles root folder.
-3. Modify your configuration in `persistence.xml`, declare use Hibernate 5.2 as JPA provider.
+2. Unzip it into Wildfly **moudles** root folder.
+3. Modify `persistence.xml` content of the project, declare to use Hibernate 5.2 as its JPA provider.
 
    ```xml
    <property name="jboss.as.jpa.providerModule" value="org.hibernate:5.2" />
@@ -107,7 +110,7 @@ Now Hibernate 5.2 is ready for use.
 
 #### Java 8 DateTime
 
-In the last section, Java 8 DateTime can be supported by customsizing Java 8 DateTime type converters.
+In the last section, Java 8 DateTime can be supported by customsizing Java 8 DateTime type converters via JPA 2.1 attribute converters.
 
 With Hibernate 5.2, these converters can be removed. No need extra helpers for Java 8 DateTime type, it is supported by default.
 
@@ -119,7 +122,7 @@ That is all.
 
 #### Streams API
 
-Java Streams API provides fluent APIs for mapping, filtering, reducing, etc.
+Java 8 Streams API provides fluent APIs for mapping, filtering, reducing, etc.
 
 ```java
 public Stream<T> stream() {
@@ -132,7 +135,9 @@ public Stream<T> stream() {
 }
 ```
 
-Stream Query APIs is provided via Hibernate native Session. Firstly you should unwrap `entityManager` to Hibernate specific `Session`.
+Hibernate Query related APIs add Stream capability.
+
+Firstly you should unwrap `entityManager` to Hibernate specific `Session`.
 
 Then use Stream APIs as normal Java 8 Streams APIs.
 
@@ -142,7 +147,7 @@ public Optional<User> findOptionalByUsername(String username) {
 }
 ```
 
-NOTE: Stream APIs are converted into SQL at runtime, not converts the query results into `Stream` simply. And you have to use Java 8 Stream APIs in an opended Session.
+NOTE: Stream APIs are converted into SQL at runtime, NOT just converts the query results into `Stream` object simply. And you have to use Java 8 Stream APIs in an opended Session.
 
 #### Optional
 
@@ -157,7 +162,13 @@ public Optional<T> findOptionalById(Long id) {
 
 ##Source codes
 
-Checkout the codes [https://github.com/hantsy/angularjs-ee7-sample](https://github.com/hantsy/angularjs-ee7-sample), the **cdi** variant includes Java 8 features.
+Checkout the codes from my github.com account.
+
+```
+git clone https://github.com/hantsy/angularjs-ee7-sample
+```
+
+The **cdi** variant includes Java 8 features described in this post.
 
 
 
