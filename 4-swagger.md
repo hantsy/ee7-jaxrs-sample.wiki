@@ -110,4 +110,3 @@ Open [Swagger online editor](http://editor.swagger.io), import the swagger.json,
 ![Swagger IO editor](https://github.com/hantsy/angularjs-ee7-sample/wiki/swagger-io.png)
  
 In this sample, the maven plugin does not recognize the return type of the post list. I added `PostDetails` definition in the editor, you can see the result immediately in the preview panel.
-
