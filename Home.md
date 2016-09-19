@@ -22,7 +22,7 @@ Building a RESTful application with Java EE 7 and AngularJS
 * [JWT and CDI](https://github.com/hantsy/angularjs-ee7-sample/wiki/5b-security-cdi)
 * [CORS](https://github.com/hantsy/angularjs-ee7-sample/wiki/cors)
 * [Apache Deltaspike](https://github.com/hantsy/angularjs-ee7-sample/wiki/deltaspike) (TODO)
-* [Aligned with Java 8](https://github.com/hantsy/angularjs-ee7-sample/wiki/java8) (TODO)
+* [Aligned with Java 8](https://github.com/hantsy/angularjs-ee7-sample/wiki/java8) 
 * [Hypermedia Support](https://github.com/hantsy/angularjs-ee7-sample/wiki/hal) (TODO)
 * [JSON Patch and Patch Method](https://github.com/hantsy/angularjs-ee7-sample/wiki/patch) (TODO)
 * [Logging and Metrics](https://github.com/hantsy/angularjs-ee7-sample/wiki/metric) (TODO)
