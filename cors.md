@@ -10,7 +10,7 @@ Create a `ContainerResponseFilter` to process the preflight request, and essenti
 
 ```java
 @Provider
-public class CORSFilter implements ContainerResponseFilter {
+public class CORSResponseFilter implements ContainerResponseFilter {
 
     private final static Logger LOG = Logger.getLogger(CORSFilter.class.getName());
 
@@ -50,6 +50,32 @@ public class CORSFilter implements ContainerResponseFilter {
 //    }
 }
 ```
+
+Add another `CORSRequestFilter` which implements `ContainerRequestFilter`.
+
+```java
+@Provider
+@PreMatching
+public class CORSRequestFilter implements ContainerRequestFilter {
+
+    private final static Logger LOG = Logger.getLogger(CORSRequestFilter.class.getName());
+
+    @Override
+    public void filter(ContainerRequestContext requestCtx) throws IOException {
+        LOG.info("Executing REST request filter");
+
+        // When HttpMethod comes as OPTIONS, just acknowledge that it accepts...
+        if (requestCtx.getRequest().getMethod().equals("OPTIONS")) {
+            LOG.info("HTTP Method (OPTIONS) - Detected!");
+
+            // Just send a OK signal back to the browser
+            requestCtx.abortWith(Response.status(Response.Status.OK).build());
+        }
+    }
+}
+```
+
+If the incoming request is an `OPTIONS` request, abort to return to client directly.
 
 Check [Mozilla Developer Network for more CORS](https://developer.mozilla.org/en-US/docs/HTTP/Access_control_CORS).
 
