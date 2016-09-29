@@ -83,7 +83,7 @@ public class CORSRequestFilter implements ContainerRequestFilter {
 
 If the incoming request is an `OPTIONS` request, it aborts the request and sends a 200 status to client directly. It bypasses the processing the whole request and saves some time more or less.
 
-If you more control for CORS settings, use Resteasy built-in `CorsFitler` instead.
+If you need fine-grained control for CORS settings, use Resteasy built-in `CorsFitler` instead.
 
 ```java
 @Provider
