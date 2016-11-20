@@ -27,3 +27,9 @@ Building a RESTful application with Java EE 7 and AngularJS
 * [JSON Patch and Patch Method](https://github.com/hantsy/angularjs-ee7-sample/wiki/patch) (TODO)
 * [Logging and Metrics](https://github.com/hantsy/angularjs-ee7-sample/wiki/metric) (TODO)
 * [Asynchronous processing](https://github.com/hantsy/angularjs-ee7-sample/wiki/async) (TODO)
+
+
+# Frontend Samples
+
+* [Angular 1.x](https://github.com/hantsy/angular-es6-sample), [Wiki pages](https://github.com/hantsy/angular-es6-sample/wiki)
+* [Angular 2 sample](https://github.com/hantsy/angular2-sample), [Wiki pages](https://github.com/hantsy/angular2-sample/wiki)
