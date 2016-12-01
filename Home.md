@@ -31,5 +31,5 @@ Building a RESTful application with Java EE 7 and AngularJS
 
 # Frontend sample codes
 
-* [Angular 1.x sample codes](https://github.com/hantsy/angular-es6-sample), [Wiki pages](https://github.com/hantsy/angular-es6-sample/wiki)
-* [Angular 2 sample codes](https://github.com/hantsy/angular2-sample), [Wiki pages](https://github.com/hantsy/angular2-sample/wiki)
+* Angular 1.x sample, [source codes](https://github.com/hantsy/angular-es6-sample) and [Wiki pages](https://github.com/hantsy/angular-es6-sample/wiki)
+* Angular 2 sample, [source codes](https://github.com/hantsy/angular2-sample) and [Wiki pages](https://github.com/hantsy/angular2-sample/wiki)
