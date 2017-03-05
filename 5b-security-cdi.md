@@ -107,6 +107,7 @@ public class AuditEntityListener {
 
 NOTE: JPA 2.1 should support `@Inject` in EntityListener class, I have written a post to describe the [JPA CDI support feature](https://github.com/hantsy/ee7-sandbox/wiki/jpa-cdi) before. But unfortunately it does not work in our case(Hibernate and Wildfly).
 
+*The JWT token based authentication and authorization is heavily inspired by [Best practice for REST token-based authentication with JAX-RS and Jersey](http://stackoverflow.com/questions/26777083/best-practice-for-rest-token-based-authentication-with-jax-rs-and-jersey/26778123?noredirect=1#comment72345930_26778123) on stackoverflow, thank [Cássio Mazzochi Molin](http://stackoverflow.com/users/1426227/c%c3%a1ssio-mazzochi-molin) for providing detailed steps to implement this solution.*
 
 Get source codes from my Github account, and play it yourself.
 
