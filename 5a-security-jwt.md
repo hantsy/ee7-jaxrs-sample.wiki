@@ -613,8 +613,8 @@ https://github.com/hantsy/angularjs-ee7-sample
 There is a **jwt** folder to demonstrate the JWT token based security.
 
 
-[jwt]:(https://jwt.io) "JSON Web Token"
-[Auth0]:(https://auth0.net) "Auth0"
+[jwt]: https://jwt.io "JSON Web Token"
+[auth0]: https://auth0.net "Auth0"
 
 
 
