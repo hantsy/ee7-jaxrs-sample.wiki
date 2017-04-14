@@ -1,4 +1,4 @@
-#Test Java EE application
+# Test Java EE application
 
 One of the mainly reasons that Java developers love Spring is testing Spring applications are very easy. In a Spring based application, most of Spring beans can be tested like test a POJO without a container, sometime we call it **test out of container**.
 
@@ -8,7 +8,7 @@ In this post, I will try to use Arquillian to the Java EE components created in 
 
 I also use JUnit to test the POJOs, and use Mockito to mock the dependencies and test service class.
 
-##Test POJO
+## Test POJO
 
 A simple POJO can be test by JUnit directly.
 
@@ -47,7 +47,7 @@ Write a simple JUnit test case for the `Post` and make sure the generated codes 
 
 In the `assertEquals` statement, `getTitle` and `getContent` are used, which are not existed in the `Post` source code, but via Lombok's assistance, they are available in the compiled `Post` class. It is magic. 
 
-##Test EJB
+## Test EJB
 
 `PostRepository` is a stateless EJB which is in-container features. Utilize Arquillian, we can test it in a running container.
 
@@ -204,7 +204,7 @@ As you see, JBoss Arquillian is very attractive when test Java EE components.
 	
 
 	
-##Isolate the dependencies via Mockito
+## Isolate the dependencies via Mockito
 
 `BlogService` is a CDI bean which depends on `BlogRepository`. Currently `BlogService` does not depend on others, with the help of Mockito, we can isolate and mock the dependencies and test the flow in the `BlogService`.
 
@@ -373,7 +373,7 @@ Please see the [Mockito website](http://mockito.org) for more details.
 
 Mock test just test logic in the `BlogService`, but it does not promise it is working in a real container. You can also write another test like the PostRepository to verify it works in the Wildfly container.
 
-##Test REST API
+## Test REST API
 
 Jaxrs 2.0 provides client API, and Aruqillian provides run test in client mode.
 

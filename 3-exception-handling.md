@@ -1,4 +1,4 @@
-#Exception handling and validation
+# Exception handling and validation
 
 In this post, I will demonstrate how to handle exceptions and process input data validation in Jaxrs.
 
@@ -338,7 +338,7 @@ Add a new test case in the `PostResourceTest` to verify it.
         resPost.close();
     }
 	
-##Summary
+## Summary
 
 In this post, we use `ExceptionMapper` to process two general cases for the exceptions, custom exceptions and input data validation.
 

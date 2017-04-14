@@ -1,4 +1,4 @@
-#Visualize APIs with Swagger UI
+# Visualize APIs with Swagger UI
 
 I have motioned in the API design section of before posts, there are some debate on **Contract First** and **Code First**.
 
@@ -13,7 +13,7 @@ There are some competitor in the API design area.
 
 All of above provide visual editor to compose API details.
 
-##Swagger Spec
+## Swagger Spec
 
 Swagger provides standard suppprt for Jaxrs, you can integrate Swagger Jaxrs into your Jaxrs project and generate Swagger Spec at runtime. Swagger UI is a static UI for visualizing APIs according to the Swagger Spec.
 

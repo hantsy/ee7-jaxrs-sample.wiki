@@ -1,4 +1,4 @@
-#Building RESTful APIs
+# Building RESTful APIs
 
 Jaxrs, part of Java EE 7, is the standard specification for building RESTful API. 
 
@@ -31,7 +31,7 @@ Follow the Domain Driven Design and Java EE specifications, we will build the co
 
 Next, we begin the project at creating the domain object.
 
-##Create domain objects
+## Create domain objects
 
 I do not want to make things complex, in this sample, only one domain object will be created. It is the `Post` entity. In the DDD concept, entity is a persistent object with an identity. In Java EE world, JPA entity satify the requirement.
 
@@ -92,7 +92,7 @@ Include lombok in the project classpath, edit the *pom.xml* and add dependency.
 **NOTE**: If you are using NetBeans IDE, till now the lombok is supported seamless. For the users of JBoss Developer Studio(and other Eclipse based IDEs) and Intellij IDEA, there are extra steps required, please see [Lombok project](http://lombokproject.org) to add Lombok support to your IDEs.
 
 
-##Create Repository
+## Create Repository
 
 Create a repository for Post, named `PostRepository` and use the a RDBMS database for the repository storage and provide features described in the first section:
 
@@ -196,7 +196,7 @@ And find **Maven**/**Annotation processing**, enable annotation processing suppo
 ![maven annotation processing config](https://github.com/hantsy/angularjs-ee7-sample/wiki/mvn-apt.png)
 
 	
-##Create Service
+## Create Service
 
 Create a service to hanlding incoming request data, shake hands with the PostRepository. 
 
@@ -305,7 +305,7 @@ It is just a plain CDI bean which wraps the CRUD and make it more friendly for c
 Another class `DTOUtils` is use for copying data between source and target claes, it supports deep copy. It is very flexible and extensible, you can write your rules for it. Go to [ModelMapper website](http://modelmapper.org) for more details.
 
 
-##Create REST APIs
+## Create REST APIs
 
 [Resteasy](http://www.resteasy.org) is the Jaxrs implementation in Wildfly application server. Most of case, I do not need the Resteasy specific APIs, and we are trying to use standard Jaxrs APIs as possible.
 

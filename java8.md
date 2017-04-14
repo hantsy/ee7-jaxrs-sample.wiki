@@ -10,7 +10,7 @@ JAXRS 2 and JPA 2.1 provides simple extention APIs, thus we can define our Conve
 
 Hibernate 5.2 supports Java 8 natively, including Java 8 DateTime APIs as data type, and Streams API for query.
 
-### DateTime support in REST APIs
+## DateTime support in REST APIs
 
 JAXRS provides a `ParamConverterProvider` to convert presentational string to target object type of the backend bean.
 
@@ -57,7 +57,7 @@ With this converter, a `LocalDateTime` object can be converted to standard Javas
 
 Follows the aboving codes, it is easy to add others Java 8 DateTime type supports, such as `OffsetDateTime`, `LocalDate` etc.
 
-### DateTime in JPA
+## DateTime in JPA
 
 Currently the data types can be applied on fields of an Entity are based on Java 7, Java 8 DateTime types are not supported. 
 
@@ -90,7 +90,7 @@ private LocalDate createdDate;
 
 Before it is persisted into database, it will be converted to `java.sql.Date` which is supported by JPA 2.1. And when read its value from database, it will be converted to expected `LocalDate` type before it is returned to users.
 
-### Hibernate 5.2
+## Hibernate 5.2
 
 In Hibernate 5.2, Java 8 support(`hibernate-java8`) is merged into `hibernate-core` artifact, it means Java 8 is supported by default.
 
@@ -108,7 +108,7 @@ Follows [Upgrade Hibernate in Wildfly](http://in.relation.to/2016/07/07/updating
 
 Now Hibernate 5.2 is ready for use.
 
-#### Java 8 DateTime
+### Java 8 DateTime
 
 In the last section, Java 8 DateTime can be supported by customsizing Java 8 DateTime type converters via JPA 2.1 attribute converters.
 
@@ -120,7 +120,7 @@ private LocalDateTime createdDate;
 
 That is all.
 
-#### Streams API
+### Streams API
 
 Java 8 Streams API provides fluent APIs for mapping, filtering, reducing, etc.
 
@@ -149,7 +149,7 @@ public Optional<User> findOptionalByUsername(String username) {
 
 NOTE: Stream APIs are converted into SQL at runtime, NOT just converts the query results into `Stream` object simply. And you have to use Java 8 Stream APIs in an opended Session.
 
-#### Optional
+### Optional
 
 Similarly, Hibernate Session provides methods to return an `Optional` object.
 

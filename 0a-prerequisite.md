@@ -1,7 +1,7 @@
 
-#Prerequiste
+# Prerequiste
 
-##Java 8
+## Java 8
 
 Java 8 is required, you can select OpenJDK or Oracle Java 8.
 
@@ -22,7 +22,7 @@ Download the latest Apache Maven from [http://maven.apache.org](http://maven.apa
 
 Optionally, you can set **M2\_HOME** environment varible, and also do not forget to append *&lt;Maven Installation dir>/bin* your **PATH** environment variable.  
 
-##Wildfly 10 or JBoss EAP 7
+## Wildfly 10 or JBoss EAP 7
 
 Wildfly 10 is a Java EE 7 compatible container, and ship with the latest JBoss open source technologies.
 
@@ -36,7 +36,7 @@ JBoss EAP is the commercial version of Wildfly, it is highly recommended to use 
 
 JBoss EAP can be used for development purpose under Redhat Developer Program, after a simple registration in redhat.com, you can download a copy from [https://developers.redhat.com](https://developers.redhat.com) without any cost for study purpose.
 
-##JBoss Developer Studio
+## JBoss Developer Studio
 
 Most of the time, I used Maven as build tools, so there is no specific requirements for the development tools. But JBoss Developer Studio is highly recommended, it integreats many JBoss features and eases the Java EE development.
 

@@ -1,4 +1,4 @@
-#Create a Java EE project from Maven archetype
+# Create a Java EE project from Maven archetype
 
 Apache Maven officially provides a few templates to create general purpose Java EE projects, in the Maven world, they are named **archetype**. There are several archetypes under group **org.codehaus.mojo.archetypes** can be used to create EAR, appclient, or simple web applications. 
 
@@ -93,7 +93,7 @@ Unlike the former posts which used JBoss Enterprise repository by default, in th
 		
 The difference between **arq-wildfly-remote** and **arq-wildfly-managed** is the former requires a running Wildfly server before run the test codes, and the later Arquillian will manage the Wildfly itself. 		
 		
-##Update to Wildfly 10
+## Update to Wildfly 10
 
 We will use the latest Wildfly, aka 10.0.0.Final. We have to the dependencies to Wildfly 10.0.0.Final.
 

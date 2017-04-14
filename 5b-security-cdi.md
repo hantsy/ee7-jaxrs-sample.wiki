@@ -1,4 +1,4 @@
-#Authentication and Authorization:JWT and CDI
+# Authentication and Authorization:JWT and CDI
 
 As Spring competier, CDI was introduced as part of Java EE 6 which provides a standard IOC container for Java EE, and also provides lots of new features that are not included in Spring, such as a simple Event processing mechanism, Decorate, Alternative etc.
 
