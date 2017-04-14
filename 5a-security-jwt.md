@@ -8,7 +8,7 @@ In these days, an popular alternative is using [JWT](https://jwt.io), which uses
 2. Put the token value into HTTP header and access the protected resources.
 3. If the token is expired, he can refresh it and get a new one.
 
-Explore the <sup>[1](#jwt)</sup> website, you will find lots of Java implementations. **jjwt** is one of the most popular libs, which is maintained by [Auth0](https://auth0.net).
+Explore the [JWT][] website, you will find lots of Java implementations. **jjwt** is one of the most popular libs, which is maintained by [Auth0][].
 
 Add **jjwt** into project dependencies.
 
@@ -613,9 +613,8 @@ https://github.com/hantsy/angularjs-ee7-sample
 There is a **jwt** folder to demonstrate the JWT token based security.
 
 
-
-<a name="jwt">1</a>:[JWT](https://jwt.io)
-
+[jwt]:(https://jwt.io) "JSON Web Token"
+[Auth0]:(https://auth0.net) "Auth0"
 
 
 
