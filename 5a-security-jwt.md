@@ -1,4 +1,4 @@
-#Authentication and Authorization:JWT and JAAS
+# Authentication and Authorization:JWT and JAAS
 
 HTTP Basic is simple and stupid, but it is considered as a unsecure solution even you are using HTTPS protocol. A base64 encoded string is too easy to be decoded by hackers.
 
@@ -8,7 +8,7 @@ In these days, an popular alternative is using [JWT](https://jwt.io), which uses
 2. Put the token value into HTTP header and access the protected resources.
 3. If the token is expired, he can refresh it and get a new one.
 
-Explore the [JWT](https://jwt.io) website, you will find lots of Java implementations. **jjwt** is one of the most popular libs, which is maintained by [Auth0](https://auth0.net).
+Explore the <sup>[1](#jwt)</sup> website, you will find lots of Java implementations. **jjwt** is one of the most popular libs, which is maintained by [Auth0](https://auth0.net).
 
 Add **jjwt** into project dependencies.
 
@@ -614,7 +614,7 @@ There is a **jwt** folder to demonstrate the JWT token based security.
 
 
 
-
+<a name="jwt">1</a>:[JWT](https://jwt.io)
 
 
 
